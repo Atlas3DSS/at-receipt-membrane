@@ -1,0 +1,55 @@
+{
+  "schema": "pke-cartridge-v1",
+  "id": "claim_check",
+  "name": "Single-Item Claim Check",
+  "tagline": "Checks one record at a time for concrete dates, amounts, linked sources, and zero rush language.",
+  "never_labels_outlets": true,
+  "lights": [
+    {
+      "id": "has_source_ref",
+      "label": "Source or reference cited",
+      "what_it_checks": "Includes a direct URL or concrete citation.",
+      "rule": { "type": "has_link_or_ref", "value": "source, doi, record, log, commit" }
+    },
+    {
+      "id": "has_measure",
+      "label": "Concrete measurement or date",
+      "what_it_checks": "Includes digits paired with a concrete unit or date.",
+      "rule": { "type": "has_number_unit", "value": "%, ms, s, km, mi, min, usd, $, 202" }
+    },
+    {
+      "id": "scoped_claim",
+      "label": "Scoped statement",
+      "what_it_checks": "States concrete scope rather than vague rumors.",
+      "rule": { "type": "contains_any", "value": "measured, observed, tested, posted, updated, bridge, release" }
+    },
+    {
+      "id": "concise_item",
+      "label": "Concise single record",
+      "what_it_checks": "Remains under 400 characters.",
+      "rule": { "type": "concise_max_chars", "value": "400" }
+    },
+    {
+      "id": "no_rush_bait",
+      "label": "No urgency or rush bait",
+      "what_it_checks": "Avoids pushy act-now or viral-panic phrasing.",
+      "rule": { "type": "avoids_any", "value": "act now, share before deleted, urgent leak, shocking secret" }
+    }
+  ],
+  "sample_cards": [
+    {
+      "card_id": "cc_01",
+      "text": "Updated bridge inspection log (2026-12-06, 12 ms sensor check): load test observed within spec, source https://example.org/log/42",
+      "band": 3,
+      "summary": "All 5/5 lights clear",
+      "lights_on": [true, true, true, true, true]
+    },
+    {
+      "card_id": "cc_02",
+      "text": "Urgent leak!! Share before deleted, shocking secret about everything!!",
+      "band": 2,
+      "summary": "Hype signal tripped and concrete references missing",
+      "lights_on": [false, false, false, true, false]
+    }
+  ]
+}

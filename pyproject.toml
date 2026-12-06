@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "at-receipt-membrane"
+version = "0.1.0"
+description = "Zero-dependency stdlib Python membrane that converts a single ATProto/MCP record into a <400 B item-only verification receipt without storing or echoing raw feed bodies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+at-receipt-membrane = "at_receipt_membrane.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["at_receipt_membrane*"]
